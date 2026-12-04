@@ -33,17 +33,25 @@ export default function Bestiario() {
     async function salvarCriatura() {
         const numeroPerigo = Number(perigo);
 
-        if (nomeCriatura.trim() === "" || habitat.trim() === "" || perigo.trim() === "") {
+        if (
+            nomeCriatura.trim() === "" ||
+            habitat.trim() === "" ||
+            perigo.trim() === ""
+        ) {
             setErro("Preencha nome, habitat e perigo.");
             return;
         }
 
-        if (isNaN(numeroPerigo) || numeroPerigo < 1 || numeroPerigo > 5) {
+        if (
+            perigo !== "1" &&
+            perigo !== "2" &&
+            perigo !== "3" &&
+            perigo !== "4" &&
+            perigo !== "5"
+        ) {
             setErro("O nível de perigo deve ser um número de 1 a 5.");
             return;
         }
-
-        setErro("");
 
 
         if (idEditando === 0) {
@@ -117,13 +125,14 @@ export default function Bestiario() {
 
     return (
         <SafeAreaView style={styles.tela} edges={["bottom"]}>
-            <Stack.Screen options={{ title: "Bestiário" }} />
+            <Stack.Screen options={{ title: "🕯️ Bestiário " }} />
 
             <TextInput
                 style={styles.campo}
                 value={nomeCriatura}
                 onChangeText={setNomeCriatura}
                 placeholder="Nome da Criatura"
+                placeholderTextColor="#7A8A9E"
             />
 
             <TextInput
@@ -131,6 +140,7 @@ export default function Bestiario() {
                 value={habitat}
                 onChangeText={setHabitat}
                 placeholder="Habitat em que vive"
+                placeholderTextColor="#7A8A9E"
             />
 
             <TextInput
@@ -139,9 +149,10 @@ export default function Bestiario() {
                 onChangeText={setPerigo}
                 keyboardType="numeric"
                 placeholder="Nível de Perigo (1 a 5)"
+                placeholderTextColor="#7A8A9E"
             />
             {textoPerigo(perigo) !== "" ? (
-                <Text>Classificação: {textoPerigo(perigo)}</Text>
+                <Text style={styles.classificacao}>Erro: {textoPerigo(perigo)}</Text>
             ) : null}
 
             <TextInput
@@ -149,23 +160,60 @@ export default function Bestiario() {
                 value={poder}
                 onChangeText={setPoder}
                 placeholder="Descrição de poder"
+                placeholderTextColor="#7A8A9E"
             />
 
             {erro !== "" ? <Text style={styles.erro}>{erro}</Text> : null}
 
-            <Button title="Salvar criatura" onPress={salvarCriatura} />
+            <Button title="Salvar criatura" color="#6E1D2A" onPress={salvarCriatura} />
+
 
             <FlatList
                 style={styles.lista}
                 data={bestas}
+                keyExtractor={(item) => String(item.id)}
                 renderItem={({ item }) => (
-                    <View>
-                        <Text style={styles.item}>
-                            {item.id} - {item.nome} - {item.habitat} - Perigo: {item.perigo} ({textoPerigo(item.perigo)})
-                            {item.poder ? ` - ${item.poder}` : ""}
-                        </Text>
-                        <Button title="Excluir" onPress={() => excluir(item.id)} />
-                        <Button title="Editar" onPress={() => editar(item)} />
+                    <View style={styles.cartaoItem}>
+                        <View style={styles.item}>
+                            <Text style={styles.linhaTitulo}>
+                                <Text style={styles.rotulo}>Nome da Criatura: </Text>
+                                {item.nome}
+                            </Text>
+
+                            <Text style={styles.linhaInfo}>
+                                <Text style={styles.rotulo}>Habitat: </Text>
+                                {item.habitat}
+                            </Text>
+
+                            <Text style={styles.linhaInfo}>
+                                <Text style={styles.rotulo}>Perigo: </Text>
+                                {item.perigo} — {textoPerigo(item.perigo)}
+                            </Text>
+
+                            {item.poder ? (
+                                <Text style={styles.linhaInfo}>
+                                    <Text style={styles.rotulo}>Poder: </Text>
+                                    {item.poder}
+                                </Text>
+                            ) : null}
+                        </View>
+
+                        <View style={styles.botoes}>
+                            <View style={styles.espacoBotao}>
+                                <Button
+                                    title="Editar"
+                                    color="#3B536E"
+                                    onPress={() => editar(item)}
+                                />
+                            </View>
+                            <View style={styles.espacoBotao}>
+                                <Button
+                                    title="Excluir"
+                                    color="#991B1B"
+                                    onPress={() => excluir(item.id)}
+                                />
+                            </View>
+                        </View>
                     </View>
                 )}
             />
@@ -176,35 +224,70 @@ export default function Bestiario() {
 
 const styles = StyleSheet.create({
     tela: {
-        flex: 1,
-        backgroundColor: "#FFFFFF",
-        paddingHorizontal: 16,
-        paddingTop: 16,
-    },
-
-    campo: {
-        borderWidth: 1,
-        borderColor: "#D9DDE3",
-        borderRadius: 12,
-        padding: 12,
-        fontSize: 16,
-        color: "#111827",
-        marginBottom: 12,
-    },
-
-    lista: {
-        flex: 1,
-        marginTop: 16,
-    },
-
-    item: {
-        backgroundColor: "#F1F3F6",
-        borderRadius: 12,
-        padding: 16,
-        marginBottom: 8,
-        fontSize: 15,
-        color: "#111827",
-    },
+    flex: 1,
+    backgroundColor: "#0E131A",
+    paddingHorizontal: 16,
+    paddingTop: 16,
+  },
+  campo: {
+    backgroundColor: "#161E29",
+    borderWidth: 1,
+    borderColor: "#2C3A4E",
+    borderRadius: 10,
+    padding: 12,
+    fontSize: 15,
+    color: "#F2E8D5",
+    marginBottom: 10,
+  },
+  classificacao: {
+    color: "#D4AF37",
+    fontWeight: "600",
+    marginBottom: 10,
+  },
+  erro: {
+    color: "#F87171",
+    fontWeight: "600",
+    marginBottom: 10,
+  },
+  lista: {
+    flex: 1,
+    marginTop: 16,
+  },
+  cartaoItem: {
+    marginBottom: 14,
+  },
+  item: {
+    backgroundColor: "#161E29",
+    borderWidth: 1,
+    borderColor: "#2C3A4E",
+    borderLeftWidth: 4,
+    borderLeftColor: "#D4AF37",
+    borderRadius: 10,
+    padding: 14,
+    marginBottom: 8,
+    gap: 6,
+  },
+  linhaTitulo: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#F2E8D5",
+    marginBottom: 2,
+  },
+  linhaInfo: {
+    fontSize: 14,
+    color: "#CBD5E1",
+  },
+  rotulo: {
+    color: "#D4AF37",
+    fontWeight: "bold",
+  },
+  botoes: {
+    flexDirection: "row",
+    gap: 8,
+  },
+  espacoBotao: {
+    flex: 1,
+  },
 });
 
 

@@ -14,8 +14,9 @@ export default function Layout() {
           topo. O botão de voltar e a animação vêm de graça. */}
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: "#2354D6" },
-          headerTintColor: "#FFFFFF",
+          headerStyle: { backgroundColor: "#1A0D12" },
+          headerTintColor: "#D4AF37",
+          headerTitleStyle: { fontWeight: "bold" },
         }}
       />
     </SafeAreaProvider>

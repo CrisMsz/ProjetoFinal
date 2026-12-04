@@ -5,24 +5,27 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function Inicio() {
   return (
     <SafeAreaView style={styles.tela} edges={["bottom"]}>
-      <Stack.Screen options={{ title: "Qualquer outra coisa" }} />
+      <Stack.Screen options={{ title: "🐉 Bestiário" }} />
 
       <View style={styles.cabecalho}>
-        <View style={styles.avatar} />
+        <View style={styles.avatar}>
+          <Text style={{ fontSize: 28 }}>🐺</Text>
+        </View>
         <View>
-          <Text style={styles.saudacao}>Olá, Estudante</Text>
-          <Text style={styles.subtitulo}>Bem-vindo de volta</Text>
+          <Text style={styles.saudacao}>Olá, Bruxo</Text>
+          <Text style={styles.subtitulo}>De Skellige a Toussaint</Text>
         </View>
       </View>
 
       <View style={styles.cartao}>
-        <Text style={styles.cartaoTitulo}>Bestiário</Text>
-        <Text style={styles.detalhe}>...</Text>
+        <Text style={styles.cartaoTitulo}>Bestiário da Escola do Lobo</Text>
+        <Text style={styles.detalhe}>
+          Registre fraquezas e o nível de perigo de cada criatura.
+        </Text>
         <Link href="/bestiario" style={styles.link}>
-          Ver minhas bestas →
+          🐺 Abrir Bestiário →
         </Link>
       </View>
-      
     </SafeAreaView>
   );
 }
@@ -30,60 +33,69 @@ export default function Inicio() {
 const styles = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#0E131A", // Ardósia profunda (Skellige)
     paddingHorizontal: 16,
-    paddingTop: 16,
+    paddingTop: 20,
   },
-
   cabecalho: {
     flexDirection: "row",
     alignItems: "center",
     gap: 14,
-    marginBottom: 20,
+    marginBottom: 24,
   },
-
   avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: "#D9DDE3",
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: "#161E29",
+    borderWidth: 2,
+    borderColor: "#D4AF37", // Ouro de Toussaint
+    alignItems: "center",
+    justifyContent: "center",
   },
-
   saudacao: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: "bold",
-    color: "#111827",
+    color: "#F2E8D5", // Pergaminho claro
   },
-
   subtitulo: {
     fontSize: 14,
-    color: "#6B7280",
+    color: "#94A3B8", // Prata fria (Skellige)
     marginTop: 2,
   },
-
   cartao: {
-    backgroundColor: "#F1F3F6",
+    backgroundColor: "#161E29",
+    borderWidth: 1,
+    borderColor: "#2C3A4E",
+    borderLeftWidth: 4,
+    borderLeftColor: "#D4AF37",
     borderRadius: 12,
-    padding: 16,
+    padding: 18,
     marginBottom: 12,
-    gap: 6,
+    gap: 8,
   },
-
   cartaoTitulo: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#111827",
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#D4AF37",
   },
-
   detalhe: {
     fontSize: 14,
-    color: "#374151",
+    color: "#CBD5E1",
+    lineHeight: 20,
   },
-
   link: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: "#2354D6",
-    marginTop: 4,
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#F2E8D5",
+    backgroundColor: "#6E1D2A", // Vinho real de Toussaint
+    borderWidth: 1,
+    borderColor: "#D4AF37",
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    textAlign: "center",
+    marginTop: 8,
+    overflow: "hidden",
   },
 });
