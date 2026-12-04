@@ -159,7 +159,8 @@ export default function Bestiario() {
                 renderItem={({ item }) => (
                     <View>
                         <Text style={styles.item}>
-                            {item.id} - {item.nome} - {item.habitat} - {item.perigo} - {item.poder}
+                            {item.id} - {item.nome} - {item.habitat} - Perigo: {item.perigo} ({textoPerigo(item.perigo)}) 
+                            {item.poder ? ` - ${item.poder}` : ""}
                         </Text>
                         <Button title="Excluir" onPress={() => excluir(item.id)} />
                         <Button title="Editar" onPress={() => editar(item)} />
