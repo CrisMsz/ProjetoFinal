@@ -63,4 +63,11 @@ export default function Hamburgueria() {
     buscarCriaturas();
   }
 
+  async function excluir(id) {
+    await fetch(`${API_URL}/${id}`, {
+      method: "DELETE",
+    });
+    buscarCriaturas();
+  }
+
 }
