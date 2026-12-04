@@ -30,44 +30,95 @@ export default function Hamburgueria() {
     }
 
     async function salvarCriatura() {
-    if (idEditando === 0) {
-      await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome: nomeCriatura,
-          habitat: habitat,
-          perigo: perigo,
-          poder: poder,
-        }),
-      });
-    } else {
-      await fetch(API_URL + "/" + idEditando, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome: nomeCriatura,
-          habitat: habitat,
-          perigo: perigo,
-          poder: poder,
-        }),
-      });
+        if (idEditando === 0) {
+            await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    nome: nomeCriatura,
+                    habitat: habitat,
+                    perigo: perigo,
+                    poder: poder,
+                }),
+            });
+        } else {
+            await fetch(API_URL + "/" + idEditando, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    nome: nomeCriatura,
+                    habitat: habitat,
+                    perigo: perigo,
+                    poder: poder,
+                }),
+            });
 
-      setIdEditando(0);
+            setIdEditando(0);
+        }
+        setNomeCriatura("");
+        setHabitat("");
+        setPerigo("");
+        setPoder("");
+
+        buscarCriaturas();
     }
-    setNomeCriatura("");
-    setHabitat("");
-    setPerigo("");
-    setPoder("");
 
-    buscarCriaturas();
-  }
+    async function excluir(id) {
+        await fetch(`${API_URL}/${id}`, {
+            method: "DELETE",
+        });
+        buscarCriaturas();
+    }
 
-  async function excluir(id) {
-    await fetch(`${API_URL}/${id}`, {
-      method: "DELETE",
-    });
-    buscarCriaturas();
-  }
+    async function editar(item) {
+        setIdEditando(item.id);
+        setNomeCriatura(item.nome);
+        setHabitat(item.habitat);
+        setPerigo(item.perigo);
+        setPoder(item.poder);
+    }
 
+    useEffect(() => {
+        buscarCriaturas();
+    }, []);
+
+    return (
+        <SafeAreaView style={styles.tela} edges={["bottom"]}>
+            <Stack.Screen options={{ title: "Bestiário" }} />
+
+            <TextInput
+        style={styles.campo}
+        value={nomeCriatura}
+        onChangeText={setNomeCriatura}
+        placeholder="Nome da Criatura"
+      />
+
+      <TextInput
+        style={styles.campo}
+        value={habitat}
+        onChangeText={setHabitat}
+        placeholder="Habitat em que vive"
+      />
+
+      <TextInput
+        style={styles.campo}
+        value={perigo}
+        onChangeText={setPerigo}
+        keyboardType="numeric"
+        placeholder="Nível de Perigo de 1 a 5"
+      />
+
+      <TextInput
+        style={styles.campo}
+        value={poder}
+        onChangeText={setPoder}
+        placeholder="Descrição de poder"
+      />
+
+      <Button title="Salvar criatura" onPress={salvarCriatura} />
+
+        </SafeAreaView>
+    );
 }
+
+
