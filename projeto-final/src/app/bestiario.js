@@ -86,6 +86,20 @@ export default function Bestiario() {
         buscarCriaturas();
     }
 
+    function textoPerigo(nivel) {
+        const n = Number(nivel);
+
+        if (n >= 5) {
+            return "Fuja";
+        } else if (n >= 3) {
+            return "Atenção";
+        } else if (n >= 1) {
+            return "Inofensivo";
+        } else {
+            return "";
+        }
+    }
+
     async function editar(item) {
         setErro("");
         setIdEditando(item.id);
@@ -122,8 +136,11 @@ export default function Bestiario() {
                 value={perigo}
                 onChangeText={setPerigo}
                 keyboardType="numeric"
-                placeholder="Nível de Perigo de 1 a 5"
+                placeholder="Nível de Perigo (1 a 5)"
             />
+            {textoPerigo(perigo) !== "" ? (
+                <Text>Classificação: {textoPerigo(perigo)}</Text>
+            ) : null}
 
             <TextInput
                 style={styles.campo}
@@ -131,6 +148,8 @@ export default function Bestiario() {
                 onChangeText={setPoder}
                 placeholder="Descrição de poder"
             />
+
+            {erro !== "" ? <Text style={styles.erro}>{erro}</Text> : null}
 
             <Button title="Salvar criatura" onPress={salvarCriatura} />
 
