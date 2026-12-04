@@ -117,6 +117,20 @@ export default function Hamburgueria() {
 
       <Button title="Salvar criatura" onPress={salvarCriatura} />
 
+      <FlatList
+        style={styles.lista}
+        data={bestas}
+        renderItem={({ item }) => (
+          <View>
+            <Text style={styles.item}>
+              {item.id} - {item.nome} - {item.descricao}
+            </Text>
+            <Button title="Excluir" onPress={() => excluir(item.id)} />
+            <Button title="Editar" onPress={() => editar(item)} />
+          </View>
+        )}
+      />
+
         </SafeAreaView>
     );
 }
