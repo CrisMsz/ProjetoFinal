@@ -89,12 +89,14 @@ export default function Bestiario() {
     function textoPerigo(nivel) {
         const n = Number(nivel);
 
-        if (n >= 5) {
+        if (n == 5) {
             return "Fuja";
         } else if (n >= 3) {
             return "Atenção";
         } else if (n >= 1) {
             return "Inofensivo";
+        } else if (n > 5 || n < 1) {
+            return "Esse nível não é válido";
         } else {
             return "";
         }
@@ -159,7 +161,7 @@ export default function Bestiario() {
                 renderItem={({ item }) => (
                     <View>
                         <Text style={styles.item}>
-                            {item.id} - {item.nome} - {item.habitat} - Perigo: {item.perigo} ({textoPerigo(item.perigo)}) 
+                            {item.id} - {item.nome} - {item.habitat} - Perigo: {item.perigo} ({textoPerigo(item.perigo)})
                             {item.poder ? ` - ${item.poder}` : ""}
                         </Text>
                         <Button title="Excluir" onPress={() => excluir(item.id)} />
