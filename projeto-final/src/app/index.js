@@ -16,10 +16,10 @@ export default function Inicio() {
       </View>
 
       <View style={styles.cartao}>
-        <Text style={styles.cartaoTitulo}>Bordeis</Text>
+        <Text style={styles.cartaoTitulo}>Bestiário</Text>
         <Text style={styles.detalhe}>...</Text>
-        <Link href="/bordel" style={styles.link}>
-          Ver meus bordeis →
+        <Link href="/bestiario" style={styles.link}>
+          Ver minhas bestas →
         </Link>
       </View>
       
