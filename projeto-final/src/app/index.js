@@ -1,5 +1,5 @@
 import { Link, Stack } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Inicio() {
@@ -8,12 +8,15 @@ export default function Inicio() {
       <Stack.Screen options={{ title: "🐉 Bestiário" }} />
 
       <View style={styles.cabecalho}>
-        <View style={styles.avatar}>
-          <Text style={{ fontSize: 28 }}>🐺</Text>
+        <View style={styles.imagemAvatar}>
+          <Image
+            source={require("./iconeLobo.jpg")}
+            style={styles.imagemAvatar}
+          />
         </View>
         <View>
           <Text style={styles.saudacao}>Olá, Bruxo</Text>
-          <Text style={styles.subtitulo}>De Skellige a Toussaint</Text>
+          <Text style={styles.subtitulo}>Registros desde Velen a Toussaint</Text>
         </View>
       </View>
 
@@ -49,9 +52,16 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     backgroundColor: "#161E29",
     borderWidth: 2,
-    borderColor: "#D4AF37", // Ouro de Toussaint
+    borderColor: "#D4AF37",
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
+  },
+  imagemAvatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    resizeMode: "cover",
   },
   saudacao: {
     fontSize: 24,

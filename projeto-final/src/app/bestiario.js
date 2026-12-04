@@ -103,8 +103,6 @@ export default function Bestiario() {
             return "Atenção";
         } else if (n >= 1) {
             return "Inofensivo";
-        } else if (n > 5 || n < 1) {
-            return "Esse nível não é válido";
         } else {
             return "";
         }
@@ -152,7 +150,7 @@ export default function Bestiario() {
                 placeholderTextColor="#7A8A9E"
             />
             {textoPerigo(perigo) !== "" ? (
-                <Text style={styles.classificacao}>Erro: {textoPerigo(perigo)}</Text>
+                <Text style={styles.classificacao}>Classificação: {textoPerigo(perigo)}</Text>
             ) : null}
 
             <TextInput
