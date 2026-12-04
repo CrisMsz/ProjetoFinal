@@ -16,11 +16,16 @@ import * as SQLite from "expo-sqlite";
 const API_URL = "https://6b12fd5dfcefbeb981f3b1b7.mockapi.io/criaturas";
 
 export default function Hamburgueria() {
-  const [besta, setBesta] = useState([]);
+  const [bestas, setBestas] = useState([]);
   const [nomeCriatura, setNomeCriatura] = useState("");
   const [habitat, setHabitat] = useState("");
   const [perigo, setPerigo] = useState(0);
   const [poder, setPoder] = useState("");
   const [idEditando, setIdEditando] = useState(0);
+
+  async function buscarCriaturas() {
+    const resposta = await fetch(API_URL);
+    const dados = await resposta.json();
+    setBestas(dados);
 
 }
